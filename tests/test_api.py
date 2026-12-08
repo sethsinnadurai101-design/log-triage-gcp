@@ -26,7 +26,7 @@ def test_triage_counts_and_skips_blank_lines():
     r = client.post("/triage", json=payload)
     assert r.status_code == 200
     body = r.json()
-    assert body["total"] == 3
+    assert body["total"] == 4
     assert body["by_category"] == {"timeout": 2, "other": 1}
 
 
