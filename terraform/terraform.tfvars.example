@@ -1,0 +1,3 @@
+project_id  = "your-gcp-project-id"
+github_repo = "your-github-username/log-triage-gcp"
+# region      = "asia-southeast1"
