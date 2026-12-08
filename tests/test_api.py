@@ -18,6 +18,7 @@ def test_classify_rules():
     assert classify("Connection refused by host") == "connection"
     assert classify("kernel: Out of memory: killed process") == "resource"
     assert classify("Segmentation fault (core dumped)") == "crash"
+    assert classify("Permission denied (403 Forbidden)") == "permission"
     assert classify("all good") == "other"
 
 

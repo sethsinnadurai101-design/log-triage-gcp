@@ -9,6 +9,7 @@ RULES = [
     ("connection", re.compile(r"connection (refused|reset|error)|unreachable|name resolution", re.IGNORECASE)),
     ("resource", re.compile(r"out of memory|\boom\b|no space left|disk full", re.IGNORECASE)),
     ("crash", re.compile(r"segfault|segmentation fault|core dumped|panic|traceback", re.IGNORECASE)),
+    ("permission", re.compile(r"permission|permission denied|403 forbidden", re.IGNORECASE)),
 ]
 
 
