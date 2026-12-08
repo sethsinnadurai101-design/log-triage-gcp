@@ -1,6 +1,6 @@
 # log-triage-gcp
 
-A small FastAPI service that classifies failure log lines (timeout, assertion, connection, resource, crash),
+A small FastAPI service that classifies failure log lines (timeout, assertion, connection, resource, crash, permission),
 deployed to **Google Cloud Run** with everything defined as code.
 
 ```
@@ -9,10 +9,31 @@ GitHub push ──► GitHub Actions ──(OIDC, no keys)──► GCP
                                                       Cloud Monitoring: uptime check + alert policy
 ```
 
-- **App:** FastAPI, Prometheus metrics at `/metrics`, pytest tests, non-root Docker image
-- **Infra (Terraform):** Artifact Registry, Cloud Run, runtime + deployer service accounts,
-  Workload Identity Federation limited to this repo, uptime check and alert policy
-- **CI/CD (GitHub Actions):** ruff + pytest on every PR; on `main` build, push, deploy, smoke test
+## It works
+
+**Live API:** [log-triage-du2swrp4ga-as.a.run.app/docs](https://log-triage-du2swrp4ga-as.a.run.app/docs)
+
+### CI/CD: tests gate every deploy
+Every push to `main` runs lint and tests; deploy runs only if they pass (`needs: test`).
+
+| Passing run: test → deploy | Failing test: deploy skipped, production untouched |
+|---|---|
+| ![Successful pipeline](docs/pipeline-success.png) | ![Blocked pipeline](docs/pipeline-blocked.png) |
+
+### Live API response
+Classifying access-denied and timeout failures:
+
+![Triage response](docs/api-triage-response.png)
+
+### Cloud Run revisions
+Each deploy creates an immutable revision, so rolling back is a traffic switch, not a rebuild.
+
+![Cloud Run revisions](docs/cloud-run-service.png)
+
+### Monitoring
+Cloud Monitoring checks `/health` every 5 minutes from six regions, with an alert policy if it fails.
+
+![Uptime check](docs/uptime-check.png)
 
 ## Run locally
 
